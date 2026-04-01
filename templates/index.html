@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hiking Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🌄 Hiking & Trail Parks</h1>
+
+<form method="POST">
+    <input type="text" name="search" placeholder="Search trails...">
+    <button type="submit">Search</button>
+</form>
+
+<div class="container">
+{% for trail in trails %}
+    <div class="card">
+        <h2>{{ trail.name }}</h2>
+        <p><b>Location:</b> {{ trail.location }}</p>
+        <p>{{ trail.desc }}</p>
+    </div>
+{% endfor %}
+</div>
+
+</body>
+</html>
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" width="100%">
